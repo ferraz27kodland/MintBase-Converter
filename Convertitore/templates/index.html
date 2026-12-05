@@ -1,0 +1,214 @@
+
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#101c19">
+
+    <meta name="description"
+          content="MintBase - Convertitore numerico binario, ottale, decimale ed esadecimale.">
+
+    <title>MintBase | Number Converter</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="background-glow"></div>
+
+<main class="container">
+
+    <header class="header">
+        <a href="/" class="brand">
+            <span class="brand-icon">M</span>
+            <span>mint<span class="mint-text">base</span></span>
+        </a>
+
+        <div class="status">
+            <span class="status-dot"></span>
+            SYSTEM ONLINE
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="eyebrow">
+            <span></span>
+            UNIVERSAL NUMBER CONVERTER
+        </div>
+
+        <h1>
+            Numbers, <span>translated.</span>
+        </h1>
+
+        <p>
+            Convert any number between binary, octal,
+            decimal and hexadecimal in seconds.
+        </p>
+    </section>
+
+    <section class="converter-panel">
+
+        <div class="panel-heading">
+            <div>
+                <span class="section-label">CONVERSION ENGINE</span>
+                <h2>Input your number</h2>
+            </div>
+
+            <span class="engine-badge">BASE ENGINE v1.0</span>
+        </div>
+
+        <label for="number-input">YOUR NUMBER</label>
+
+        <div class="input-wrapper">
+            <input
+                id="number-input"
+                type="text"
+                placeholder="Enter a number..."
+                autocomplete="off"
+                spellcheck="false"
+            >
+
+            <button id="clear-button"
+                    class="clear-button"
+                    type="button"
+                    aria-label="Clear input">
+                ×
+            </button>
+        </div>
+
+        <div class="input-options">
+            <label for="base-select">SOURCE BASE</label>
+
+            <select id="base-select">
+                <option value="10">Decimal (10)</option>
+                <option value="2">Binary (2)</option>
+                <option value="8">Octal (8)</option>
+                <option value="16">Hexadecimal (16)</option>
+            </select>
+        </div>
+
+        <button id="convert-button" class="convert-button">
+            <span>Convert number</span>
+            <span>→</span>
+        </button>
+
+        <p id="error-message"
+           class="error-message"
+           role="alert"
+           aria-live="polite"></p>
+
+        <div class="results-heading">
+            <div>
+                <span class="section-label">OUTPUT</span>
+                <h2>Conversion results</h2>
+            </div>
+
+            <span class="results-indicator">4 BASES</span>
+        </div>
+
+        <div class="results-grid">
+
+            <article class="result-card" data-result="binary">
+                <div class="result-top">
+                    <span class="base-icon">01</span>
+                    <span class="base-name">BINARY</span>
+                    <span class="base-number">BASE 02</span>
+                </div>
+
+                <div class="result-value" id="binary">
+                    <span class="placeholder">Waiting...</span>
+                </div>
+
+                <button class="copy-button"
+                        data-copy="binary"
+                        type="button">
+                    Copy value ↗
+                </button>
+            </article>
+
+            <article class="result-card" data-result="octal">
+                <div class="result-top">
+                    <span class="base-icon">08</span>
+                    <span class="base-name">OCTAL</span>
+                    <span class="base-number">BASE 08</span>
+                </div>
+
+                <div class="result-value" id="octal">
+                    <span class="placeholder">Waiting...</span>
+                </div>
+
+                <button class="copy-button"
+                        data-copy="octal"
+                        type="button">
+                    Copy value ↗
+                </button>
+            </article>
+
+            <article class="result-card" data-result="decimal">
+                <div class="result-top">
+                    <span class="base-icon">10</span>
+                    <span class="base-name">DECIMAL</span>
+                    <span class="base-number">BASE 10</span>
+                </div>
+
+                <div class="result-value" id="decimal">
+                    <span class="placeholder">Waiting...</span>
+                </div>
+
+                <button class="copy-button"
+                        data-copy="decimal"
+                        type="button">
+                    Copy value ↗
+                </button>
+            </article>
+
+            <article class="result-card" data-result="hexadecimal">
+                <div class="result-top">
+                    <span class="base-icon">AF</span>
+                    <span class="base-name">HEXADECIMAL</span>
+                    <span class="base-number">BASE 16</span>
+                </div>
+
+                <div class="result-value" id="hexadecimal">
+                    <span class="placeholder">Waiting...</span>
+                </div>
+
+                <button class="copy-button"
+                        data-copy="hexadecimal"
+                        type="button">
+                    Copy value ↗
+                </button>
+            </article>
+
+        </div>
+
+        <div class="footer-note">
+            <span class="status-dot"></span>
+            All conversions are calculated using exact integers.
+        </div>
+
+    </section>
+
+    <footer>
+        <span>MINTBASE © 2026</span>
+        <span>BUILT FOR PRECISION.</span>
+    </footer>
+
+</main>
+
+<script src="{{ url_for('static', filename='app.js') }}"
+        defer></script>
+
+</body>
+</html>
